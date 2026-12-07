@@ -1,11 +1,11 @@
 /* 산단맵 서비스 워커 — 앱 화면·자료를 이 기기에 보관해 끊겨도 마지막 화면은 열리게
    · 앱 화면(index.html)·자료(data/*.json): 인터넷 먼저 — 4초 안에 안 오면 보관본, 받을 때마다 보관본 갱신
-   · leaflet.js·아이콘: 보관본 먼저(판 번호가 바뀌면 새로 받음) · ver.json·지도 타일·글꼴(다른 주소)은 손대지 않음 */
+   · maplibre-gl.js·아이콘: 보관본 먼저(판 번호가 바뀌면 새로 받음) · ver.json·지도 타일·글꼴(다른 주소)은 손대지 않음 */
 'use strict';
-const BUILD = "2c5e197819c0";
+const BUILD = "9df7b2fbc9fc";
 const SHELL = 'sdm-' + BUILD;
 const BASE = new URL('./', self.location.href).href;
-const ICONS = ['leaflet.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'apple-touch-icon.png'];
+const ICONS = ['maplibre-gl.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => Promise.all([c.add(BASE)].concat(ICONS.map((f) => c.add(new URL(f, BASE).href).catch(() => { /* 없어도 앱은 열림 */ })))))
