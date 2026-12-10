@@ -2,7 +2,7 @@
    · 앱 화면(index.html)·자료(data/*.json): 인터넷 먼저 — 4초 안에 안 오면 보관본, 받을 때마다 보관본 갱신
    · maplibre-gl.js·아이콘: 보관본 먼저(판 번호가 바뀌면 새로 받음) · ver.json·지도 타일·글꼴(다른 주소)은 손대지 않음 */
 'use strict';
-const BUILD = "ce175b94543e";
+const BUILD = "6d9a55b2b6b0";
 const SHELL = 'sdm-' + BUILD;
 const BASE = new URL('./', self.location.href).href;
 const ICONS = ['maplibre-gl.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'apple-touch-icon.png'];
