@@ -83,8 +83,10 @@ body[data-v=two] #right{display:none}body[data-v=two] main{grid-template-columns
 @media (max-width:1180px) and (min-width:821px){main{grid-template-columns:270px minmax(0,1fr) 290px}body[data-v=two] main{grid-template-columns:270px minmax(0,1fr)}#right{padding:14px}}
 #more{display:none}
 .src a{color:var(--navy)}
-#osm{position:absolute;right:6px;bottom:4px;font-size:12px;line-height:1.4;color:#1d252d;background:#ffffffc8;border-radius:4px;padding:1px 6px;text-decoration:none}
-body[data-v=photo] #osm,body[data-v=photo] #zm{display:none}
+#osm{position:absolute;right:6px;bottom:4px;font-size:12px;line-height:1.4;color:#1d252d;background:#ffffffc8;border-radius:4px;padding:1px 6px;white-space:nowrap}#osm a{color:inherit;text-decoration:none}
+body[data-v=photo] #zm{display:none}
+/* 거리 사진에서는 작은 3D 창 맨 밑에 */
+body[data-v=photo] #osm{left:0;right:0;bottom:0;border-radius:0;font-size:11px;white-space:normal;text-align:right}
 #zm{position:absolute;right:10px;bottom:34px;display:grid;gap:6px}
 #zm button{width:48px;min-height:48px;padding:0;font-size:24px;font-weight:600;background:var(--card);box-shadow:0 2px 8px #0003}
 #wait{position:absolute;inset:0;z-index:8;display:grid;place-items:center;font-size:18px;color:#1d252d;background:#cfdce6}
@@ -113,7 +115,8 @@ body.nokey[data-v="3d"] #swap{display:none}
   body[data-v=photo] #gl,body[data-v="3d"]:not(.nokey) #street{width:44%;height:26%;inset:10px 10px auto auto}
   body[data-v=photo]:is([data-s=list],[data-s=info]) #gl,body[data-v="3d"]:not(.nokey):is([data-s=list],[data-s=info]) #street,body:is([data-s=list],[data-s=info]) #swap{visibility:hidden}
   #swap{right:16px;top:16px;min-height:38px;padding:0 12px}
-  #modes{left:10px;top:auto;bottom:10px;max-width:none;flex-wrap:nowrap}#modes button{padding:0 11px}
+  #osm{left:0;right:0;bottom:0;border-radius:0;padding:1px 6px;font-size:11px;letter-spacing:-.02em;text-align:right}
+  #modes{left:10px;top:auto;bottom:24px;max-width:none;flex-wrap:nowrap}#modes button{padding:0 11px}
   #pad{left:auto;right:14px;bottom:34px}body:not(.held):has(#bar:not([hidden])) #pad{display:none}
   body:is([data-s=list],[data-s=info]) #zm{grid-auto-flow:column;bottom:28px}
   #say{bottom:72px;width:max-content}
