@@ -2,7 +2,7 @@
    · 앱 화면(index.html)·자료(data/*.json): 인터넷 먼저 — 4초 안에 안 오면 보관본, 받을 때마다 보관본 갱신
    · maplibre-gl.js·아이콘: 보관본 먼저(판 번호가 바뀌면 새로 받음) · ver.json·지도 타일·글꼴(다른 주소)은 손대지 않음 */
 'use strict';
-const BUILD = "4e67cef76402";
+const BUILD = "f6066a57dbfe";
 const SHELL = 'sdm-' + BUILD;
 /* 0.9.11 자료는 판과 상관없는 칸에 — 전에는 판(매시 자동 갱신마다 바뀜)이 바뀔 때 옛 칸과 함께 지워져, 끊기면 '자료를 못 받았어요'만 나왔음 */
 const DATA = 'sdm-data';
@@ -33,6 +33,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || req.url.indexOf(BASE) !== 0) return;
   const u = new URL(req.url);
   const p = u.pathname.slice(new URL(BASE).pathname.length);
+  if (p.indexOf('tour/') === 0) return;   /* 산단 투어는 따로 도는 화면 */
   if (req.mode === 'navigate' || p === '' || p === 'index.html') { e.respondWith(netFirst(req, BASE)); return; }
   if (/^data\/[a-z]+\.json$/.test(p)) { e.respondWith(netFirst(req, BASE + p, DATA)); return; }
   /* 0.9.11 화면은 maplibre-gl.js?v=… 로 부르는데 보관은 물음표 없는 주소라 못 찾아서, 끊기면 앱이 통째로 안 열렸음 → 물음표 뒤는 안 봄(판마다 칸이 새로 생겨 옛 부품이 남지 않음) */
