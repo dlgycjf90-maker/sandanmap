@@ -24,12 +24,15 @@ select,input{height:44px;border:1px solid var(--line);border-radius:8px;backgrou
 .find[hidden]+#cnt{padding-top:10px}
 #cnt button{min-height:36px;padding:0 10px}
 #list{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:0;border-top:1px solid var(--line)}
-#list li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;height:65px;border-bottom:1px solid var(--line);cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 65px}
+#list li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;min-height:65px;border-bottom:1px solid var(--line);cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 65px}
 #list li.on{background:var(--soft)}#list li.on b{color:var(--navy)}
-#list .c{height:64px;padding:0;width:46px;display:grid;place-items:center;border-radius:0}
+#list .c{align-self:stretch;padding:0;width:46px;display:grid;place-items:center;border-radius:0}
 #list .c i{width:24px;height:24px;border:2px solid var(--sub);border-radius:6px;font-style:normal;font-weight:700;font-size:13px;line-height:20px;text-align:center}
 #list .c[aria-pressed=true] i{background:var(--navy);border-color:var(--navy);color:var(--on)}
-#list b,#list span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list li>div{padding:6px 0;min-width:0}
+/* 업종은 두 줄까지. 고른 공장은 다 보인다 */
+#list span,#job:not(.all) dd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#list li.on span{display:block}
+#job.cut{cursor:pointer}#job.cut dt::after{content:' ▾';color:var(--navy)}#job.cut.all dt::after{content:' ▴'}
 #list b{font-size:16px}#list span{color:var(--sub);font-size:14px}
 #list em{font-style:normal;color:var(--navy);padding:0 12px;font-size:18px}
 .go{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.go .p{flex:1}
@@ -109,7 +112,7 @@ body.nokey[data-v="3d"] #swap{display:none}
   body[data-s=list] #left,body[data-s=info] #right,body[data-s=info][data-v=two] #right{display:flex}body[data-s=info] #right{display:block;padding:14px}
   #stage{order:-1}
   .find{grid-template-columns:minmax(0,1fr) auto;padding:8px 10px;gap:8px}#more{display:block;padding:0 12px}#q{order:-2}#more{order:-1}.find #cx,.find .row{display:none}.find.all #cx,.find.all .row{display:flex;grid-column:1/-1}
-  #cnt{padding:0 12px 4px}.go{padding:8px 10px}.go button{min-height:48px}#list .c{height:58px}#list li{height:59px;contain-intrinsic-size:auto 59px}
+  #cnt{padding:0 12px 4px}.go{padding:8px 10px}.go button{min-height:48px}#list li{min-height:59px;contain-intrinsic-size:auto 59px}
   body[data-s=list]:has(.find.all) main{grid-template-rows:minmax(0,26fr) minmax(0,74fr)}.find.all~.go{display:none}
   #sheet{display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px;padding-bottom:max(4px,env(safe-area-inset-bottom))}#sheet button{flex:1}#sheet button[aria-current=true]{background:var(--soft);font-weight:700;color:var(--navy)}
   body[data-v=photo] #gl,body[data-v="3d"]:not(.nokey) #street{width:44%;height:26%;inset:10px 10px auto auto}
